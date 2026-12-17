@@ -5,9 +5,8 @@ body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f6f1e8;co
 .btn{display:inline-block;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold;margin:4px 4px 4px 0;color:#fff}
 </style></head><body><div class="w">
 <p class="small">これは下書きです。院側のご確認用に作成しました。／ This is a draft prepared for the clinic's review.</p>
-<div class="langbar"><button id="btn-en" class="on" onclick="setLang('en')">English</button><button id="btn-ja" onclick="setLang('ja')">日本語</button></div>
 
-<div class="card" id="lang-en">
+<div class="card">
 <h1>Furuhashi Acupuncture Clinic</h1>
 <p>Welcome. We are an acupuncture clinic in Sakyo Ward, Kyoto, near Demachiyanagi Station. This page explains our treatment, fees, how a first visit works, and how to book.</p>
 <h2>About our treatment</h2>
@@ -38,44 +37,5 @@ body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f6f1e8;co
 </ul>
 </div>
 
-<div class="card" id="lang-ja" style="display:none">
-<h1>ふるはし鍼灸院</h1>
-<p>京都市左京区、出町柳駅の近くにある鍼灸院です。このページでは、治療の内容・料金・初めての方の流れ・予約方法をご案内します。</p>
-<h2>治療について</h2>
-<p>京都の町家を改装した治療院で、完全予約制です。他の患者さまを気にすることなく、静かなプライベート空間で施術を受けていただけます。</p>
-<p>大人から子供まで、誰でも安心して治療が受けられるよう、鍼による痛みや不快な感覚はほとんどありません。初めて治療を受けられる方にこそ、当院の治療を受けていただきたいと思っています。</p>
-<p>つらい場所だけを見るのではなく、問診と触診を大切にし、症状の根本的な原因を探ります。1〜3本の鍼と呼吸を組み合わせることにより、身体の回復をサポートすることを目指しています。</p>
-<p>国内や海外から京都へ旅行でお越しの方の治療も行っています。旅行でお疲れのときに、旅の途中でリラックスする時間としてもご利用いただけます。</p>
-<p>疲労感、肩こり、頭痛、腰痛、睡眠のお悩み、ストレス、神経痛、生理に関係する症状などで来院される方が多くいらっしゃいます。</p>
-<h2>料金（税込）</h2>
-<table>
-<tr><th>大人</th><td>80分 — 8,800円</td></tr>
-<tr><th>大学生・大学院生</th><td>80分 — 6,600円</td></tr>
-<tr><th>高校生</th><td>80分 — 4,400円</td></tr>
-</table>
-<p class="small">現金、クレジットカード、交通系ICカード、QRコード決済に対応しています。</p>
-<h2>予約方法</h2>
-<p>完全予約制です。メールかInstagramのメッセージでご予約ください。</p>
-<p>
-<a class="btn" style="background:#e8963c" href="mailto:info@furuhashi-acupuncture.jp?subject=%E4%BA%88%E7%B4%84%E3%81%AE%E3%81%8A%E9%A1%8C%E3%81%84">メールで予約</a>
-<a class="btn" style="background:#352d24" href="https://www.instagram.com/furuhashi_acp/" target="_blank" rel="noopener">Instagramで予約</a>
-<a class="btn" style="background:#06c755" href="https://page.line.me/431ugurr" target="_blank" rel="noopener">LINEで予約</a>
-</p>
-<h2>営業時間・アクセス</h2>
-<ul>
-<li>営業時間 9:00〜19:00（最終受付）</li>
-<li>京都市左京区田中下柳町13</li>
-<li>京阪本線 出町柳駅 4番出口から徒歩3分（2番出口は現在閉鎖されています）</li>
-</ul>
 </div>
-</div>
-<script>
-function setLang(l){
-  document.getElementById('lang-en').style.display = l==='en' ? '' : 'none';
-  document.getElementById('lang-ja').style.display = l==='ja' ? '' : 'none';
-  document.getElementById('btn-en').className = l==='en' ? 'on' : '';
-  document.getElementById('btn-ja').className = l==='ja' ? 'on' : '';
-  document.documentElement.lang = l;
-}
-</script>
 </body></html>
