@@ -1,20 +1,110 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>SNS投稿下書き 見本</title><style>body{font-family:sans-serif;margin:0;background:#f6f3ee;color:#222}main{max-width:760px;margin:auto;padding:20px}h1{font-size:24px}.badge{background:#b33;color:#fff;padding:4px 10px;border-radius:20px;font-size:13px}input,button{font-size:17px;padding:12px;border-radius:10px;border:1px solid #bbb;width:100%;box-sizing:border-box;margin:6px 0}button{background:#2e6b4f;color:#fff;border:0}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001;white-space:pre-wrap}li{margin:6px 0}</style></head><body><main>
-<span class="badge">見本です</span>
-<h1>一言入れたら、投稿の下書きができる</h1>
-<p>今日のことを一言入れてください。投稿文の下書きが3パターンできます。投稿ボタンを押すのは人です。勝手に投稿されません。</p>
-<input id="topic" value="肩こりで来られた患者さん" placeholder="例：肩こりで来られた患者さん">
-<button onclick="make()">下書きを作る</button>
-<div id="out"></div>
-<h2>ネタ切れ用のネタ一覧（30個）</h2>
-<ol id="topics"></ol>
-</main><script>
-const topics=["肩こりのセルフケア","腰痛のときの座り方","冷え対策","眠れない夜に","頭痛と首の関係","むくみの話","姿勢のチェック","施術の流れ紹介","院内の様子","よくある質問：痛いですか","よくある質問：服装は","外国人のお客さまへ","季節の体調管理","雨の日のだるさ","スマホ首","目の疲れ","自律神経の話","生理痛と冷え","スポーツ後のケア","仕事の合間のストレッチ","院長の一日","患者さんの声（許可あり）","空き状況のお知らせ","休診日のお知らせ","新しいメニュー紹介","お灸の話","鍼の太さの話","施術後の過ごし方","来院の目安","年末年始のご挨拶"];
-document.getElementById('topics').innerHTML=topics.map(t=>`<li>${t}</li>`).join('');
-function make(){let t=document.getElementById('topic').value||'今日の施術';
-let posts=[
-`【悩み系】\n${t}。\nつらいところは、我慢しなくて大丈夫です。\n気になる方は、プロフィールからご予約ください。`,
-`【豆知識系】\n今日のテーマは「${t}」。\n実は、毎日の小さな習慣で変わることがあります。\n詳しくは来院時に聞いてくださいね。`,
-`【お知らせ系】\n${t}について、ブログに書きました。\n同じ悩みのある方は、ぜひ読んでみてください。`];
-document.getElementById('out').innerHTML=posts.map(p=>`<div class="card">${p}</div>`).join('')}
-make();
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>古橋さま専用 発信プロンプト集（見本）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#faf6ef;color:#2e2a24;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.badge{display:inline-block;background:#8a6d3b;color:#fff;font-size:12px;padding:2px 10px;border-radius:99px}
+h1{font-size:26px;line-height:1.4;margin:10px 0 4px}
+.lead{color:#6b6252;margin:0 0 18px}
+.card{background:#fff;border:1px solid #eadfc9;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(120,90,40,.06)}
+h2{font-size:18px;margin:0 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{border:1.5px solid #c9b48a;background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer}
+.tab.on{background:#8a6d3b;color:#fff;border-color:#8a6d3b}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:#f3ead8;border:none;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+input[type=text]{width:100%;padding:12px;border:1.5px solid #d8c9a8;border-radius:10px;font-size:16px}
+.out{background:#fbf8f1;border:1px dashed #c9b48a;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:14.5px;margin-top:12px}
+.prompt{background:#2e2a24;color:#f5eedd;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:13px;margin-top:12px;max-height:320px;overflow:auto}
+button.copy{background:#8a6d3b;color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer;margin-top:10px}
+.small{font-size:13px;color:#6b6252}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.mini{background:#fbf8f1;border-radius:12px;padding:12px;font-size:14px}
+.mini b{display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eadfc9;padding:8px 6px;text-align:left;vertical-align:top}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.flow span{background:#f3ead8;border-radius:10px;padding:8px 12px}
+.arrow{color:#8a6d3b;font-weight:bold;background:none!important}
+</style></head><body><div class="wrap">
+<span class="badge">ご提案用の見本</span>
+<h1>発信、疲れていませんか？<br>一言メモ → 3分で投稿。</h1>
+<p class="lead">古橋さま専用のプロンプト集です。やることは、今日の一言を入れて、出てきた文をコピーしてAI（ChatGPTやClaude）に貼るだけ。投稿ボタンを押すのは古橋さまです。</p>
+<div class="card">
+<h2>① まず触ってみてください</h2>
+<div class="tabs" id="tabs"></div>
+<label class="small">今日の一言メモ（例を押してもOK）</label>
+<div class="chips" id="chips"></div>
+<input type="text" id="memo" value="最近、冷えから頭が重いという方が多い">
+<div class="out" id="example"></div>
+<div class="prompt" id="prompt"></div>
+<button class="copy" id="copyBtn">プロンプトをコピーする</button>
+<span class="small" id="copied"></span>
+<p class="small">上の「できあがり例」は見本です。実際は、コピーしたプロンプトをAIに貼ると、その場で文章ができます。</p>
+</div>
+<div class="card">
+<h2>② 1つのメモが、5種類になります</h2>
+<div class="grid">
+<div class="mini"><b>インスタ投稿文</b>書き出し・本文・問いかけ・ハッシュタグまで</div>
+<div class="mini"><b>リール台本（30秒）</b>最初の3秒のつかみ、テロップ、撮り方まで。顔出しなしでもOK</div>
+<div class="mini"><b>ストーリーズ</b>3枚構成＋アンケート・質問スタンプ案</div>
+<div class="mini"><b>ブログ記事</b>見出し付きの下書きまるごと。実体験を足す場所も印付き</div>
+<div class="mini"><b>ネタ出し</b>一言から10案。それぞれ向いている種類付き</div>
+</div></div>
+<div class="card">
+<h2>③ 続け方の例（週2回・1回3分）</h2>
+<div class="flow"><span>施術の合間に一言メモ</span><span class="arrow">→</span><span>夜にプロンプトを貼る</span><span class="arrow">→</span><span>出てきた文を少し直す</span><span class="arrow">→</span><span>投稿</span></div>
+<p class="small">毎日やらなくて大丈夫です。週2回のストーリーズと、月2回の投稿・ブログで十分です。完璧でなくていい、が続くコツです。</p>
+</div>
+<div class="card">
+<h2>④ 京都の季節ネタ（ネタ切れ防止）</h2>
+<table>
+<tr><th>時期</th><th>ネタの例</th></tr>
+<tr><td>冬（底冷え）</td><td>足元の冷え、寝つき、朝のこわばり</td></tr>
+<tr><td>春</td><td>花粉の時期の重だるさ、新生活の疲れ</td></tr>
+<tr><td>梅雨</td><td>湿気で体が重い、むくみ、気分の落ち込み</td></tr>
+<tr><td>夏（祇園祭）</td><td>暑さと人混みの疲れ、冷房の冷え、夏バテ</td></tr>
+<tr><td>秋（紅葉）</td><td>観光で歩き疲れた足、寒暖差の不調</td></tr>
+</table></div>
+<div class="card">
+<h2>⑤ 安心のための約束（全プロンプト入り）</h2>
+<p class="small">・「治る」「改善する」など効果を言い切る表現は使わない<br>
+・体験談やビフォーアフターを効果の証拠にしない<br>
+・専門用語ではなく、患者さんの悩みの言葉で書く<br>
+・季節の養生、セルフケア、院の日常、院長の考えを中心にする</p>
+<p class="small">院の情報（院名・エリア・得意なこと・口調）は最初に1回だけ決めて固定します。毎回入れるのは一言だけです。</p>
+</div>
+<p class="small">※これはご提案用の見本です。入力した内容はどこにも送信されません。</p>
+</div>
+<script>
+const COMMON=`【院の情報（固定）】
+京都の鍼灸院。院長が1人で施術。外国人の患者さんも来院。口調はやわらかい、です・ます調。
+【守ること】
+・「治る」「改善する」「必ず効く」など効果を言い切らない
+・体験談やビフォーアフターを効果の証拠にしない
+・専門用語ではなく、患者さんの悩みの言葉で書く
+・季節の養生・セルフケア・院の日常・院長の考えを中心にする
+・絵文字は少なめ（0〜2個）`;
+const TYPES={
+ post:{label:"インスタ投稿文",prompt:m=>`あなたは京都の鍼灸院の発信を手伝う人です。\n${COMMON}\n【今日の一言】${m}\n【作ってほしいもの】インスタの投稿文を2案。\n形：書き出し1行（悩みに寄り添う）／本文（3〜5行、セルフケア1つ）／最後に問いかけ1行／ハッシュタグ5個（#京都鍼灸 など地域系を含む）。各200字以内。`,
+  example:m=>`【できあがり例：投稿文】\n「${m}」\n\n京都の冬は、足元から冷えますね。\n冷えが続くと、頭まで重く感じる方も少なくありません。\n\nおすすめは、寝る前に足首を温めること。\nレッグウォーマー1枚で、朝の軽さが変わります。\n\nみなさんは冷え対策、何かしていますか？\n\n#京都鍼灸 #冷え対策 #冬の養生 #セルフケア #鍼灸院`},
+ reel:{label:"リール台本30秒",prompt:m=>`あなたは京都の鍼灸院の発信を手伝う人です。\n${COMMON}\n【今日の一言】${m}\n【作ってほしいもの】30秒リールの台本を2案。\n形：0〜3秒のつかみ（悩みを一言）／3〜25秒 本編（理由とセルフケア1つ）／25〜30秒 最後の一言。秒数ごとに「話す言葉」と「画面のテロップ」を分けて書く。最後に撮影指示（スマホ固定・顔出しなしでも撮れる方法）と投稿の説明文も付ける。`,
+  example:m=>`【できあがり例：リール台本】\n0〜3秒「${m}、そんな方へ」\n　テロップ：冷えと頭の重さ\n3〜25秒「京都の底冷えは足元から。足首を温めるだけで、巡りが変わります。寝る前のレッグウォーマー、試してみてください」\n　テロップ：足首を温める／寝る前に\n25〜30秒「無理のない養生を、少しずつ」\n\n撮影：スマホを固定して手元だけでもOK。顔出し不要です。`},
+ story:{label:"ストーリーズ",prompt:m=>`あなたは京都の鍼灸院の発信を手伝う人です。\n${COMMON}\n【今日の一言】${m}\n【作ってほしいもの】ストーリーズ3枚分の文を2案。\n形：1枚目 問いかけ／2枚目 一言アドバイス／3枚目 アンケートか質問スタンプの案（選択肢2つ）。各枚30字以内、大きく読める短さで。`,
+  example:m=>`【できあがり例：ストーリーズ3枚】\n1枚目「${m}」\n2枚目「足首、温めていますか？寝る前のひと工夫で朝が変わります」\n3枚目 アンケート「冷え対策してる？」→「してる／これから」`},
+ blog:{label:"ブログ記事",prompt:m=>`あなたは京都の鍼灸院の発信を手伝う人です。\n${COMMON}\n【今日の一言】${m}\n【作ってほしいもの】ブログ記事の下書き1本（800〜1200字）。\n形：タイトル（悩み＋京都の季節）／導入（共感）／見出し3つ（なぜ起きるか・セルフケア・院でできること）／まとめ。院長の実体験を足すと良くなる場所は【ここに一言】と印を付ける。地域の言葉（京都・地名）を自然に入れる。`,
+  example:m=>`【できあがり例：ブログ下書き】\nタイトル「京都の底冷えと、頭の重さ」\n\n導入：${m}。京都の冬は足元から冷える、とよく言われます。\n見出し1 なぜ冷えると頭まで重く感じるのか\n見出し2 今日からできるセルフケア（足首を温める／湯船にゆっくり）\n【ここに一言：最近の患者さんとの会話】\n見出し3 院でできること\nまとめ：無理のない養生を、少しずつ続けましょう。`},
+ idea:{label:"ネタ出し",prompt:m=>`あなたは京都の鍼灸院の発信を手伝う人です。\n${COMMON}\n【今日の一言】${m}\n【作ってほしいもの】この一言から発信ネタを10案。各案に「向いている種類（投稿文／リール／ストーリーズ／ブログ）」と「書き出しの一行」を付ける。京都の季節や日常と絡めた案を半分入れる。`,
+  example:m=>`【できあがり例：ネタ10案（一部）】\n1. 投稿文「足首を温めるだけで朝が違う」\n2. リール「冷えと頭の重さ、30秒で」\n3. ストーリーズ「冷え対策してる？アンケート」\n4. ブログ「京都の底冷えと養生」\n5. 投稿文「湯船にゆっくり入る理由」\n…ほか5案（実際はAIが10案出します）`}
+};
+const CHIPS=["最近、冷えから頭が重いという方が多い","デスクワークの肩こりの方が多い","外国人の患者さんが増えてきた","お灸のことを聞かれた","雨の日は体が重いという声が多い"];
+let cur="post";
+const tabs=document.getElementById("tabs"),chips=document.getElementById("chips"),memo=document.getElementById("memo");
+Object.entries(TYPES).forEach(([k,v])=>{const b=document.createElement("button");b.className="tab"+(k===cur?" on":"");b.textContent=v.label;b.onclick=()=>{cur=k;document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));b.classList.add("on");render()};tabs.appendChild(b)});
+CHIPS.forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.onclick=()=>{memo.value=c;render()};chips.appendChild(b)});
+memo.addEventListener("input",render);
+function render(){const m=memo.value.trim()||"（一言を入れてください）";document.getElementById("example").textContent=TYPES[cur].example(m);document.getElementById("prompt").textContent="【コピー用プロンプト】\n"+TYPES[cur].prompt(m);document.getElementById("copied").textContent=""}
+document.getElementById("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(TYPES[cur].prompt(memo.value.trim()));document.getElementById("copied").textContent="コピーしました。AIに貼るだけです。"}catch(e){document.getElementById("copied").textContent="コピーできませんでした。上の文を長押しで選んでください。"}};
+render();
 </script></body></html>
