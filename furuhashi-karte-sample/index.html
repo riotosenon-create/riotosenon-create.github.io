@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>シンプル電子カルテ 見本</title><style>body{font-family:sans-serif;margin:0;background:#f6f3ee;color:#222}main{max-width:760px;margin:auto;padding:20px}h1{font-size:24px}.badge{background:#b33;color:#fff;padding:4px 10px;border-radius:20px;font-size:13px}input,textarea,button{font-size:17px;padding:12px;border-radius:10px;border:1px solid #bbb;width:100%;box-sizing:border-box;margin:6px 0}button{background:#2e6b4f;color:#fff;border:0}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}.name{font-size:19px;font-weight:bold}.small{color:#666;font-size:14px}</style></head><body><main>
+<span class="badge">見本です・架空の患者さんだけ</span>
+<h1>シンプル電子カルテ</h1>
+<p>名前を入れるだけで、過去の来院が3秒で見えます。必要な項目だけです。</p>
+<input id="q" placeholder="患者さん名で検索（例：田中）" oninput="render()">
+<div id="list"></div>
+<h2>新しい記録を追加（見本）</h2>
+<input id="n" placeholder="患者さん名"><input id="s" placeholder="症状（例：肩こり）"><textarea id="t" placeholder="施術内容"></textarea><input id="m" placeholder="次回メモ">
+<button onclick="add()">追加する</button>
+<p class="small">※この見本の入力はどこにも送信されません。実際のものは、置き場所と見られる人を決めてから作ります。</p>
+</main><script>
+let data=[
+{name:"田中 花子",date:"2026-12-20",sym:"肩こり・首の張り",treat:"首肩中心に施術",memo:"次回は腰も見る"},
+{name:"田中 花子",date:"2026-12-06",sym:"肩こり",treat:"肩甲骨まわり",memo:"2週間後"},
+{name:"佐藤 健",date:"2026-12-18",sym:"腰痛",treat:"腰・お尻中心",memo:"座り仕事の姿勢を聞く"},
+{name:"鈴木 美咲",date:"2026-12-15",sym:"冷え・むくみ",treat:"足中心",memo:"自宅ケアを伝えた"}];
+function render(){let q=document.getElementById('q').value;let h='';
+data.filter(d=>d.name.includes(q)).forEach(d=>{h+=`<div class="card"><div class="name">${d.name}</div><div class="small">${d.date}</div><p>症状：${d.sym}<br>施術：${d.treat}<br>次回メモ：${d.memo}</p></div>`});
+document.getElementById('list').innerHTML=h||'<p>見つかりませんでした</p>'}
+function add(){let n=document.getElementById('n').value;if(!n)return alert('名前を入れてください');
+data.unshift({name:n,date:new Date().toISOString().slice(0,10),sym:document.getElementById('s').value,treat:document.getElementById('t').value,memo:document.getElementById('m').value});render();alert('追加しました（見本）')}
+render();
+</script></body></html>

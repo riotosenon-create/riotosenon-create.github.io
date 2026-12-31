@@ -1,0 +1,20 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>SNS投稿下書き 見本</title><style>body{font-family:sans-serif;margin:0;background:#f6f3ee;color:#222}main{max-width:760px;margin:auto;padding:20px}h1{font-size:24px}.badge{background:#b33;color:#fff;padding:4px 10px;border-radius:20px;font-size:13px}input,button{font-size:17px;padding:12px;border-radius:10px;border:1px solid #bbb;width:100%;box-sizing:border-box;margin:6px 0}button{background:#2e6b4f;color:#fff;border:0}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001;white-space:pre-wrap}li{margin:6px 0}</style></head><body><main>
+<span class="badge">見本です</span>
+<h1>一言入れたら、投稿の下書きができる</h1>
+<p>今日のことを一言入れてください。投稿文の下書きが3パターンできます。投稿ボタンを押すのは人です。勝手に投稿されません。</p>
+<input id="topic" value="肩こりで来られた患者さん" placeholder="例：肩こりで来られた患者さん">
+<button onclick="make()">下書きを作る</button>
+<div id="out"></div>
+<h2>ネタ切れ用のネタ一覧（30個）</h2>
+<ol id="topics"></ol>
+</main><script>
+const topics=["肩こりのセルフケア","腰痛のときの座り方","冷え対策","眠れない夜に","頭痛と首の関係","むくみの話","姿勢のチェック","施術の流れ紹介","院内の様子","よくある質問：痛いですか","よくある質問：服装は","外国人のお客さまへ","季節の体調管理","雨の日のだるさ","スマホ首","目の疲れ","自律神経の話","生理痛と冷え","スポーツ後のケア","仕事の合間のストレッチ","院長の一日","患者さんの声（許可あり）","空き状況のお知らせ","休診日のお知らせ","新しいメニュー紹介","お灸の話","鍼の太さの話","施術後の過ごし方","来院の目安","年末年始のご挨拶"];
+document.getElementById('topics').innerHTML=topics.map(t=>`<li>${t}</li>`).join('');
+function make(){let t=document.getElementById('topic').value||'今日の施術';
+let posts=[
+`【悩み系】\n${t}。\nつらいところは、我慢しなくて大丈夫です。\n気になる方は、プロフィールからご予約ください。`,
+`【豆知識系】\n今日のテーマは「${t}」。\n実は、毎日の小さな習慣で変わることがあります。\n詳しくは来院時に聞いてくださいね。`,
+`【お知らせ系】\n${t}について、ブログに書きました。\n同じ悩みのある方は、ぜひ読んでみてください。`];
+document.getElementById('out').innerHTML=posts.map(p=>`<div class="card">${p}</div>`).join('')}
+make();
+</script></body></html>
