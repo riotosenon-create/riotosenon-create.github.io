@@ -1,23 +1,160 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>シンプル電子カルテ 見本</title><style>body{font-family:sans-serif;margin:0;background:#f6f3ee;color:#222}main{max-width:760px;margin:auto;padding:20px}h1{font-size:24px}.badge{background:#b33;color:#fff;padding:4px 10px;border-radius:20px;font-size:13px}input,textarea,button{font-size:17px;padding:12px;border-radius:10px;border:1px solid #bbb;width:100%;box-sizing:border-box;margin:6px 0}button{background:#2e6b4f;color:#fff;border:0}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}.name{font-size:19px;font-weight:bold}.small{color:#666;font-size:14px}</style></head><body><main>
-<span class="badge">見本です・架空の患者さんだけ</span>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; connect-src 'none'">
+<title>シンプル電子カルテ 見本</title>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;background:#f6f3ee;color:#222;line-height:1.55}
+main{max-width:860px;margin:auto;padding:20px 16px 48px}h1{font-size:26px;margin:10px 0 4px}h2{font-size:20px;margin:28px 0 10px;border-left:5px solid #2e6b4f;padding-left:10px}h3{font-size:16px;margin:18px 0 8px}
+.badge{display:inline-block;background:#b33;color:#fff;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.lead{color:#444}.small{color:#666;font-size:13px}.card{background:#fff;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 2px 8px #0001}
+input,textarea,button,select{font-size:16px;padding:11px;border-radius:10px;border:1px solid #bbb;width:100%;margin:5px 0;background:#fff}
+button{background:#2e6b4f;color:#fff;border:0;font-weight:700;cursor:pointer}button.sub{background:#e8e2d6;color:#333}button:active{opacity:.8}
+.patient{cursor:pointer}.patient:hover{outline:2px solid #2e6b4f}.name{font-size:19px;font-weight:700}.meta{color:#666;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+table.check{border-collapse:collapse;background:#fff;font-size:14px}table.check th,table.check td{border:1px solid #ccc;padding:0;text-align:center;min-width:34px;height:34px}
+table.check th{background:#eef3ef;padding:4px}table.check td.cell{cursor:pointer;user-select:none;background:#fff}table.check td.on{background:#2e6b4f;color:#fff;font-weight:700}
+.tables{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.chip{display:inline-block;padding:9px 16px;border:1px solid #999;border-radius:20px;margin:4px 4px 4px 0;cursor:pointer;background:#fff;user-select:none}.chip.on{background:#2e6b4f;color:#fff;border-color:#2e6b4f}
+.bodywrap{display:flex;flex-wrap:wrap;gap:16px}.bodybox{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px #0001}
+svg.body{width:150px;height:300px;cursor:crosshair}svg.abd{width:220px;height:180px}
+.marker{fill:#c0392b;stroke:#fff;stroke-width:1.5}.abd-c{fill:#fff;stroke:#888;cursor:pointer}.abd-c.on{fill:#c0392b}
+.record{border-top:1px solid #e5e0d5;padding:12px 0}.record:first-of-type{border-top:0}.date{font-weight:700}
+.tag{display:inline-block;background:#eef3ef;border-radius:6px;padding:1px 8px;margin:2px 2px 2px 0;font-size:13px}
+table.sheet{border-collapse:collapse;width:100%;background:#fff;font-size:14px}table.sheet th,table.sheet td{border:1px solid #ccc;padding:7px;text-align:left}table.sheet th{background:#eef3ef}
+.flow{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px #0001}.warn{background:#fff7e6;border:1px solid #e6c87a;border-radius:12px;padding:12px 16px}
+.hidden{display:none}.row{display:flex;gap:10px}.row>*{flex:1}
+</style></head><body><main>
+<span class="badge">見本です・架空の患者さんだけ・入力はどこにも送信されません</span>
 <h1>シンプル電子カルテ</h1>
-<p>名前を入れるだけで、過去の来院が3秒で見えます。必要な項目だけです。</p>
-<input id="q" placeholder="患者さん名で検索（例：田中）" oninput="render()">
-<div id="list"></div>
-<h2>新しい記録を追加（見本）</h2>
-<input id="n" placeholder="患者さん名"><input id="s" placeholder="症状（例：肩こり）"><textarea id="t" placeholder="施術内容"></textarea><input id="m" placeholder="次回メモ">
-<button onclick="add()">追加する</button>
-<p class="small">※この見本の入力はどこにも送信されません。実際のものは、置き場所と見られる人を決めてから作ります。</p>
-</main><script>
-let data=[
-{name:"田中 花子",date:"2026-12-20",sym:"肩こり・首の張り",treat:"首肩中心に施術",memo:"次回は腰も見る"},
-{name:"田中 花子",date:"2026-12-06",sym:"肩こり",treat:"肩甲骨まわり",memo:"2週間後"},
-{name:"佐藤 健",date:"2026-12-18",sym:"腰痛",treat:"腰・お尻中心",memo:"座り仕事の姿勢を聞く"},
-{name:"鈴木 美咲",date:"2026-12-15",sym:"冷え・むくみ",treat:"足中心",memo:"自宅ケアを伝えた"}];
-function render(){let q=document.getElementById('q').value;let h='';
-data.filter(d=>d.name.includes(q)).forEach(d=>{h+=`<div class="card"><div class="name">${d.name}</div><div class="small">${d.date}</div><p>症状：${d.sym}<br>施術：${d.treat}<br>次回メモ：${d.memo}</p></div>`});
-document.getElementById('list').innerHTML=h||'<p>見つかりませんでした</p>'}
-function add(){let n=document.getElementById('n').value;if(!n)return alert('名前を入れてください');
-data.unshift({name:n,date:new Date().toISOString().slice(0,10),sym:document.getElementById('s').value,treat:document.getElementById('t').value,memo:document.getElementById('m').value});render();alert('追加しました（見本）')}
-render();
+<p class="lead">名前で検索すると、過去の治療記録がすぐ見えます。初回は名前・住所・連絡先だけ。毎回の記録は、今のカルテ2の項目そのままです。</p>
+
+<h2>1. 名前で検索</h2>
+<input id="q" placeholder="患者さん名で検索（例：田中）" oninput="renderPatients()" autocomplete="off">
+<div id="patients"></div>
+
+<div id="detail"></div>
+
+<h2>2. 初回の登録（カルテ1の代わり）</h2>
+<div class="card">
+<p class="small">来ていただいてから、その場で登録します。事前に住所や連絡先を書いてもらう形にはしません。</p>
+<input id="np-name" placeholder="氏名（必須）">
+<input id="np-addr" placeholder="住所">
+<div class="row"><input id="np-tel" placeholder="電話"><input id="np-mail" placeholder="メール"></div>
+<button onclick="addPatient()">登録する（見本）</button>
+</div>
+
+<h2>3. 実際のデータの置き場所（設計）</h2>
+<div class="flow">
+<p><b>院のタブレット／パソコン → Googleスプレッドシート（古橋さまご自身のGoogleアカウントの中）</b></p>
+<table class="sheet"><tr><th>シート</th><th>中身</th></tr>
+<tr><td>患者</td><td>No.／氏名／住所／電話／メール／初回登録日（1人1行）</td></tr>
+<tr><td>来院記録</td><td>治療日／No.／氏名／チェック表（SCM・TPZ・HIP・C・T・L・Sの左右）／人体図の印／体位／使用穴／タッチアップ（1来院1行）</td></tr></table>
+<ul>
+<li>見られるのは古橋さまのアカウントだけ。共有はしません。2段階認証を付けます。</li>
+<li>記録は追記のみ。直すときは訂正を新しい行で足し、元の記録は消しません。</li>
+<li>片岡は実際の患者さんのデータを持ちません。仕組みだけ作ってお渡しします。</li>
+<li>この見本ページの入力は送信されず、再読み込みすると消えます。</li>
+</ul>
+</div>
+<p class="small">※ご提案用の見本です。項目の足し引きは、実際に触ってみてから決めましょう。</p>
+</main>
+<script>
+const TABLES=[["SCM",1,4],["TPZ",1,4],["HIP",1,3],["C",2,7],["T",1,12],["L",1,5],["S",1,4]];
+let patients=[
+{no:1,name:"田中 花子",addr:"京都市中京区○○町1-2（架空）",tel:"090-0000-0001",mail:""},
+{no:2,name:"佐藤 健",addr:"京都市左京区○○町3-4（架空）",tel:"090-0000-0002",mail:""},
+{no:3,name:"鈴木 美咲",addr:"京都市下京区○○町5-6（架空）",tel:"090-0000-0003",mail:""}];
+let records=[
+{no:1,date:"2026-12-20",checks:{"SCM":["L1","R1"],"TPZ":["L2","R2"],"T":["L3","R3","L4"]},pos:["伏臥位"],points:"肩井・天柱（架空の例）",touch:"前回より首の張り軽め",marksF:1,marksB:3,abd:0},
+{no:1,date:"2026-12-06",checks:{"SCM":["R1"],"TPZ":["L1","R1"]},pos:["伏臥位","側臥位"],points:"肩井（架空の例）",touch:"2週間後に再来",marksF:0,marksB:2,abd:0},
+{no:2,date:"2026-12-18",checks:{"L":["L2","R2"],"S":["L1","R1"],"HIP":["R1"]},pos:["伏臥位"],points:"腎兪・大腸兪（架空の例）",touch:"座り仕事の姿勢を聞く",marksF:0,marksB:4,abd:2},
+{no:3,date:"2026-12-15",checks:{"L":["L3"],"S":["R2"]},pos:["仰臥位"],points:"三陰交（架空の例）",touch:"自宅ケアを伝えた",marksF:2,marksB:0,abd:3}];
+let selected=null, curChecks={}, curPos=[], marks={F:[],B:[]}, abdOn=new Set();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function recsOf(no){return records.filter(r=>r.no===no).sort((a,b)=>b.date.localeCompare(a.date))}
+function renderPatients(){
+ const q=document.getElementById('q').value.trim();
+ const list=patients.filter(p=>!q||p.name.includes(q)||String(p.no)===q);
+ document.getElementById('patients').innerHTML=list.length?list.map(p=>{const r=recsOf(p.no);
+  return `<div class="card patient" onclick="selectPatient(${p.no})"><span class="name">${esc(p.name)}</span> <span class="meta">No.${p.no}／${esc(p.tel)}</span><div class="meta">来院 ${r.length}回${r.length?"／最終 "+r[0].date:""}</div></div>`}).join("")
+  :'<p>見つかりませんでした</p>';
+}
+function checkSummary(c){return Object.entries(c||{}).filter(([,v])=>v.length).map(([k,v])=>`<span class="tag">${k} ${v.join("・")}</span>`).join("")||'<span class="small">チェックなし</span>'}
+function selectPatient(no){selected=no;curChecks={};curPos=[];marks={F:[],B:[]};abdOn=new Set();renderDetail();
+ document.getElementById('detail').scrollIntoView({behavior:"smooth"})}
+function bodySVG(side,label){
+ return `<div class="bodybox"><div><b>${label}</b></div>
+ <svg class="body" viewBox="0 0 100 200" onclick="addMark(event,'${side}')">
+ <circle cx="50" cy="16" r="11" fill="none" stroke="#888"/>
+ <path d="M50 27 L50 95 M50 40 L22 78 M50 40 L78 78 M50 95 L34 175 M50 95 L66 175" stroke="#888" stroke-width="7" stroke-linecap="round" fill="none"/>
+ <g id="marks-${side}"></g></svg>
+ <div class="small">押すと印が付きます</div>
+ <button class="sub" onclick="clearMarks('${side}')">印を消す</button></div>`;
+}
+function abdSVG(){
+ let circles="";const rows=[[30,25],[45,18],[60,15],[75,15],[90,18],[105,25],[120,32],[135,42],[150,55],[68,70],[68,105],[52,118],[84,118],[44,132],[68,132],[92,132],[36,150],[54,158],[74,160],[94,156],[108,146]];
+ rows.forEach((p,i)=>{circles+=`<circle class="abd-c" id="abd-${i}" cx="${p[0]}" cy="${p[1]}" r="7" onclick="toggleAbd(${i})"/>`});
+ return `<div class="bodybox"><div><b>腹部</b></div><svg class="abd" viewBox="0 0 180 180">
+ <path d="M25 20 Q90 55 155 20 L140 160 Q90 175 40 160 Z" fill="none" stroke="#888"/>${circles}</svg>
+ <div class="small">○を押すと印が付きます</div></div>`;
+}
+function renderDetail(){
+ const p=patients.find(x=>x.no===selected);if(!p){document.getElementById('detail').innerHTML="";return}
+ const today=new Date().toISOString().slice(0,10);
+ const tables=TABLES.map(([name,from,to])=>{
+  let rows="";for(let n=from;n<=to;n++){rows+=`<tr><td class="cell" id="c-${name}-L${n}" onclick="toggleCell('${name}','L${n}')"></td><td>${n}</td><td class="cell" id="c-${name}-R${n}" onclick="toggleCell('${name}','R${n}')"></td></tr>`}
+  return `<table class="check"><tr><th>L</th><th>${name}</th><th>R</th></tr>${rows}</table>`}).join("");
+ const past=recsOf(p.no).map(r=>`<div class="record"><span class="date">${r.date}</span>
+   <div>${checkSummary(r.checks)}</div>
+   <div class="meta">体位：${esc(r.pos.join("・")||"—")}／人体図の印 前${r.marksF}・後${r.marksB}・腹部${r.abd}</div>
+   <div>使用穴：${esc(r.points||"—")}</div><div>タッチアップ：${esc(r.touch||"—")}</div></div>`).join("")||'<p class="small">まだ記録がありません</p>';
+ document.getElementById('detail').innerHTML=`
+ <h2>${esc(p.name)} さん（No.${p.no}）</h2>
+ <div class="card"><div>住所：${esc(p.addr||"—")}</div><div>連絡先：${esc(p.tel||"—")}${p.mail?"／"+esc(p.mail):""}</div></div>
+ <h3>過去の治療記録</h3><div class="card">${past}</div>
+ <h3>今日の来院記録（カルテ2の代わり）</h3>
+ <div class="card">
+  <label>治療日 <input type="date" id="v-date" value="${today}"></label>
+  <button class="sub" onclick="copyPrev()">前回のチェック・体位をコピー</button>
+  <h3>チェック表（押すと印）</h3><div class="tables">${tables}</div>
+  <h3>人体図</h3><div class="bodywrap">${bodySVG("F","前面")}${bodySVG("B","背面")}${abdSVG()}</div>
+  <h3>体位</h3><div id="pos">${["仰臥位","伏臥位","側臥位"].map(x=>`<span class="chip" id="pos-${x}" onclick="togglePos('${x}')">${x}</span>`).join("")}</div>
+  <h3>使用穴</h3><textarea id="v-points" rows="2" placeholder="使用穴"></textarea>
+  <h3>タッチアップ</h3><textarea id="v-touch" rows="2" placeholder="タッチアップ"></textarea>
+  <button onclick="saveVisit()">この記録を保存する（見本・送信されません）</button>
+ </div>`;
+}
+function toggleCell(t,code){curChecks[t]=curChecks[t]||[];const i=curChecks[t].indexOf(code);
+ if(i>=0)curChecks[t].splice(i,1);else curChecks[t].push(code);
+ const el=document.getElementById(`c-${t}-${code}`);el.classList.toggle("on",i<0);el.textContent=i<0?"●":""}
+function togglePos(x){const i=curPos.indexOf(x);if(i>=0)curPos.splice(i,1);else curPos.push(x);
+ document.getElementById("pos-"+x).classList.toggle("on",i<0)}
+function addMark(ev,side){const svg=ev.currentTarget,r=svg.getBoundingClientRect();
+ const x=(ev.clientX-r.left)/r.width*100,y=(ev.clientY-r.top)/r.height*200;
+ marks[side].push([Math.round(x),Math.round(y)]);drawMarks(side)}
+function drawMarks(side){document.getElementById("marks-"+side).innerHTML=
+ marks[side].map(m=>`<circle class="marker" cx="${m[0]}" cy="${m[1]}" r="3.5"/>`).join("")}
+function clearMarks(side){marks[side]=[];drawMarks(side)}
+function toggleAbd(i){abdOn.has(i)?abdOn.delete(i):abdOn.add(i);
+ document.getElementById("abd-"+i).classList.toggle("on",abdOn.has(i))}
+function copyPrev(){const r=recsOf(selected)[0];if(!r)return alert("前回の記録がありません");
+ curChecks=JSON.parse(JSON.stringify(r.checks));curPos=[...r.pos];
+ document.querySelectorAll("td.cell").forEach(td=>{td.classList.remove("on");td.textContent=""});
+ Object.entries(curChecks).forEach(([t,codes])=>codes.forEach(c=>{const el=document.getElementById(`c-${t}-${c}`);if(el){el.classList.add("on");el.textContent="●"}}));
+ ["仰臥位","伏臥位","側臥位"].forEach(x=>document.getElementById("pos-"+x).classList.toggle("on",curPos.includes(x)));
+ alert("前回をコピーしました。違う所だけ直してください")}
+function saveVisit(){const date=document.getElementById('v-date').value;
+ records.unshift({no:selected,date,checks:JSON.parse(JSON.stringify(curChecks)),pos:[...curPos],
+  points:document.getElementById('v-points').value,touch:document.getElementById('v-touch').value,
+  marksF:marks.F.length,marksB:marks.B.length,abd:abdOn.size});
+ renderPatients();selectPatient(selected);alert("保存しました（見本のため、この画面の中だけです）")}
+function addPatient(){const name=document.getElementById('np-name').value.trim();
+ if(!name)return alert("氏名を入れてください");
+ const no=Math.max(0,...patients.map(p=>p.no))+1;
+ patients.push({no,name,addr:document.getElementById('np-addr').value,
+  tel:document.getElementById('np-tel').value,mail:document.getElementById('np-mail').value});
+ ["np-name","np-addr","np-tel","np-mail"].forEach(id=>document.getElementById(id).value="");
+ renderPatients();selectPatient(no)}
+renderPatients();selectPatient(1);
 </script></body></html>
