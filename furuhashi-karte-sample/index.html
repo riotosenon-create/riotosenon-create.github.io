@@ -33,6 +33,12 @@ table.sheet{border-collapse:collapse;width:100%;background:#fff;font-size:14px}t
 .poscard.on{border-color:#2e6b4f;background:#eef6f1}.poscard .kanji{font-size:20px;font-weight:700}.poscard .yomi{color:#555;font-size:15px}
 .poscard .ord{position:absolute;top:8px;left:10px;background:#2e6b4f;color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;font-weight:700;display:none}
 .poscard.on .ord{display:block}
+.drawwrap{position:relative;display:inline-block;line-height:0}
+.drawwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+body.penmode .drawwrap canvas{pointer-events:auto;cursor:crosshair}
+.modebtn.on{background:#2e6b4f;color:#fff}
+.mini{width:150px}.miniabd{width:190px}
+.pastbox{border:1px solid #e5e0d5;border-radius:12px;padding:12px;margin:10px 0;background:#fbfaf7}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;background:#fbfaf7;border:1px solid #e5e0d5;border-radius:10px;padding:8px 12px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
 </style></head><body><main>
@@ -59,38 +65,45 @@ table.sheet{border-collapse:collapse;width:100%;background:#fff;font-size:14px}t
 <p><b>院のタブレット／パソコン → Googleスプレッドシート（古橋さまご自身のGoogleアカウントの中）</b></p>
 <table class="sheet"><tr><th>シート</th><th>中身</th></tr>
 <tr><td>患者</td><td>No.／氏名／住所／電話／メール／初回登録日（1人1行）</td></tr>
-<tr><td>来院記録</td><td>治療日／No.／氏名／チェック表（SCM・TPZ・HIP・C・T・L・Sの左右）／部位／人体図の印／体位／使用穴／タッチアップ（1来院1行）</td></tr></table>
+<tr><td>来院記録</td><td>治療日／No.／氏名／チェック表（SCM・TPZ・buttocks・C・T・L・Sの左右）／人体図・腹部図の印と手書きの線／体位／使用穴／タッチアップ（1来院1行）</td></tr></table>
 <ul>
 <li>見られるのは古橋さまのアカウントだけ。共有はしません。2段階認証を付けます。</li>
 <li>記録は追記のみ。直すときは訂正を新しい行で足し、元の記録は消しません。</li>
 <li>片岡は実際の患者さんのデータを持ちません。仕組みだけ作ってお渡しします。</li>
 <li>この見本ページの入力は送信されず、再読み込みすると消えます。</li>
 </ul>
+<h3>データ量はごく小さいです</h3>
+<ul>
+<li>1回の来院記録は、文字が中心で約1〜2KB（チェック・使用穴・タッチアップで数百字）。手書きの線も、画像ではなく線のデータとして保存するので数KB程度です。</li>
+<li>仮に1日20人・年250日＝年5,000回来院分でも、文字と線だけなら年あたり約10〜25MB。Googleの無料容量15GB（約15,000MB）なら、計算上は数百年分になります。</li>
+<li>手書きを画像で保存する形にしても、圧縮すれば1来院あたり約100KB程度、年5,000回で約500MB。15GBで約30年分です。</li>
+<li>1人あたりで見ると、月1回・10年通っても文字と線で約1MB未満。ストレージがすぐ無くなる心配はありません。</li>
+<li>※15GBはGmailやGoogleフォトと共通です。カルテ用に使うアカウントの空きは、始める前に一緒に確認します。</li>
+</ul>
 </div>
-<p class="small">※ご提案用の見本です。部位の日本語は分かりやすくするための目安です。正式な呼び方は古橋さまに合わせて直します。項目の足し引きは、実際に触ってみてから決めましょう。</p>
+<p class="small">※ご提案用の見本です。チェック表の呼び方と番号の意味は、古橋さまに教えていただいた通りに直しました。項目の足し引きは、実際に触ってみてから決めましょう。</p>
 </main>
 <script>
 const TABLES=[
-["SCM",1,4,"首の横の筋肉","胸鎖乳突筋"],
-["TPZ",1,4,"肩〜背中の上","僧帽筋"],
-["HIP",1,3,"お尻・股関節まわり",""],
-["C",2,7,"首の骨","頸椎"],
-["T",1,12,"背中の骨","胸椎"],
-["L",1,5,"腰の骨","腰椎"],
-["S",1,4,"骨盤の中央","仙骨"]];
+["SCM",1,4,"胸鎖乳突筋","1〜4は四分割した位置"],
+["TPZ",1,4,"僧帽筋","1〜4は四分割した位置"],
+["buttocks",1,3,"臀部","1 仙腸関節ライン／2 梨状筋ライン／3 大転子周囲ライン。各ラインで痛みを感じる箇所の数を記録"],
+["C",2,7,"頸椎","数字は何番目か"],
+["T",1,12,"胸椎","数字は何番目か"],
+["L",1,5,"腰椎","数字は何番目か"],
+["S",1,4,"仙骨","数字は何番目か"]];
 const JA={};TABLES.forEach(t=>JA[t[0]]=t[3]);
-const REGIONS=["頭","首","肩","腕","手","胸","背中","腰","お尻","脚","足","お腹"];
-const POS=[["仰臥位","あおむけ（上を向いて寝る）"],["伏臥位","うつぶせ"],["側臥位","よこむき"]];
+const POS=["仰臥位","伏臥位","側臥位"];
 let patients=[
 {no:1,name:"田中 花子",addr:"京都市中京区○○町1-2（架空）",tel:"090-0000-0001",mail:""},
 {no:2,name:"佐藤 健",addr:"京都市左京区○○町3-4（架空）",tel:"090-0000-0002",mail:""},
 {no:3,name:"鈴木 美咲",addr:"京都市下京区○○町5-6（架空）",tel:"090-0000-0003",mail:""}];
 let records=[
-{no:1,date:"2026-12-20",checks:{"SCM":["L1","R1"],"TPZ":["L2","R2"],"T":["L3","R3","L4"]},regions:["首","肩"],pos:["伏臥位"],posSide:"",points:"肩井・天柱（架空の例）",touch:"前回より首の張り軽め",marksF:1,marksB:3,abd:0},
-{no:1,date:"2026-12-06",checks:{"SCM":["R1"],"TPZ":["L1","R1"]},regions:["肩"],pos:["伏臥位","側臥位"],posSide:"右下",points:"肩井（架空の例）",touch:"2週間後に再来",marksF:0,marksB:2,abd:0},
-{no:2,date:"2026-12-18",checks:{"L":["L2","R2"],"S":["L1","R1"],"HIP":["R1"]},regions:["腰","お尻"],pos:["伏臥位"],posSide:"",points:"腎兪・大腸兪（架空の例）",touch:"座り仕事の姿勢を聞く",marksF:0,marksB:4,abd:2},
-{no:3,date:"2026-12-15",checks:{"L":["L3"],"S":["R2"]},regions:["腰","お腹"],pos:["仰臥位"],posSide:"",points:"三陰交（架空の例）",touch:"自宅ケアを伝えた",marksF:2,marksB:0,abd:3}];
-let selected=null, curChecks={}, curPos=[], curRegions=[], posSide="", pointOn=new Set(), abdOn=new Set();
+{no:1,date:"2026-12-20",checks:{"SCM":["L1","R1"],"TPZ":["L2","R2"],"T":["L3","R3","L4"]},pos:["伏臥位"],posSide:"",points:"肩井・天柱（架空の例）",touch:"前回より首の張り軽め",ptsF:[],ptsB:[10,11,14],abdPts:[],draw:{F:[],B:[[[.46,.30],[.50,.34],[.54,.30]]],abd:[]}},
+{no:1,date:"2026-12-06",checks:{"SCM":["R1"],"TPZ":["L1","R1"]},pos:["伏臥位","側臥位"],posSide:"右下",points:"肩井（架空の例）",touch:"2週間後に再来",ptsF:[],ptsB:[8,15],abdPts:[],draw:{F:[],B:[],abd:[]}},
+{no:2,date:"2026-12-18",checks:{"L":["L2","R2"],"S":["L1","R1"],"buttocks":["R1=2","L2=1"]},pos:["伏臥位"],posSide:"",points:"腎兪・大腸兪（架空の例）",touch:"座り仕事の姿勢を聞く",ptsF:[],ptsB:[24,25,28,29],abdPts:[3,20],draw:{F:[],B:[],abd:[]}},
+{no:3,date:"2026-12-15",checks:{"L":["L3"],"S":["R2"]},pos:["仰臥位"],posSide:"",points:"三陰交（架空の例）",touch:"自宅ケアを伝えた",ptsF:[20,27],ptsB:[],abdPts:[13,15,16],draw:{F:[],B:[],abd:[]}}];
+let selected=null, curChecks={}, curPos=[], posSide="", pointOn=new Set(), abdOn=new Set(), drawMode="circle", strokes={F:[],B:[],abd:[]};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function recsOf(no){return records.filter(r=>r.no===no).sort((a,b)=>b.date.localeCompare(a.date))}
 function renderPatients(){
@@ -100,8 +113,9 @@ function renderPatients(){
   return `<div class="card patient" onclick="selectPatient(${p.no})"><span class="name">${esc(p.name)}</span> <span class="meta">No.${p.no}／${esc(p.tel)}</span><div class="meta">来院 ${r.length}回${r.length?"／最終 "+r[0].date:""}</div></div>`}).join("")
   :'<p>見つかりませんでした</p>';
 }
-function checkSummary(c){return Object.entries(c||{}).filter(([,v])=>v.length).map(([k,v])=>`<span class="tag">${JA[k]||k} ${k} ${v.map(x=>(x[0]==="L"?"左":"右")+x.slice(1)).join("・")}</span>`).join("")||'<span class="small">チェックなし</span>'}
-function selectPatient(no){selected=no;curChecks={};curPos=[];curRegions=[];posSide="";pointOn=new Set();abdOn=new Set();renderDetail();
+function fmtCode(x){const [code,n]=x.split("=");return (code[0]==="L"?"左":"右")+code.slice(1)+(n?"（痛み"+n+"か所）":"")}
+function checkSummary(c){return Object.entries(c||{}).filter(([,v])=>v.length).map(([k,v])=>`<span class="tag">${JA[k]||k} ${k} ${v.map(fmtCode).join("・")}</span>`).join("")||'<span class="small">チェックなし</span>'}
+function selectPatient(no){selected=no;curChecks={};curPos=[];posSide="";pointOn=new Set();abdOn=new Set();strokes={F:[],B:[],abd:[]};renderDetail();
  document.getElementById('detail').scrollIntoView({behavior:"smooth"})}
 /* 人体図：人体らしい輪郭＋部位ごとの細かい○（押すと印、もう一度押すと消える） */
 function bodyShape(front){
@@ -146,11 +160,11 @@ function bodySVG(side){
  const pts=bodyPoints(front).map(([r,x,y],i)=>`<g><circle class="hit" cx="${x}" cy="${y}" r="13" onclick="togglePoint('${side}',${i})"><title>${r}</title></circle><circle class="pt" id="pt-${side}-${i}" cx="${x}" cy="${y}" r="5.5" pointer-events="none"/></g>`).join("");
  return `<div class="bodybox"><div><b>${front?"前面（お腹側）":"背面（背中側）"}</b></div>
  <div class="orient">${front?"← 患者さんの右　｜　患者さんの左 →":"← 患者さんの左　｜　患者さんの右 →"}</div>
- <svg class="body" viewBox="0 0 240 520">${bodyShape(front)}${lab}${pts}
- <g id="checkdots-${side}"></g></svg>
- <div class="small">○を押すと赤い印、もう一度押すと消えます</div>
+ <div class="drawwrap"><svg class="body" viewBox="0 0 240 520">${bodyShape(front)}${lab}${pts}
+ <g id="checkdots-${side}"></g></svg><canvas id="cv-${side}" width="480" height="1040"></canvas></div>
+ <div class="small">○モード：○を押すと赤い印。ペンモード：タッチペン・指で直接描けます</div>
  <div class="selinfo" id="sel-${side}">印なし</div>
- <button class="sub" onclick="clearPoints('${side}')">この図の印を全部消す</button></div>`;
+ <button class="sub" onclick="clearPoints('${side}');clearStrokes('${side}')">この図の印と線を全部消す</button></div>`;
 }
 /* 腹部：原本カルテ2の○32個をそのまま。意味の説明は原本に無い */
 const ABD_GROUPS=[
@@ -174,7 +188,7 @@ function abdSVG(){
  const circles=abdPoints().map(([id,x,y,r],i)=>`<g><circle class="hit" cx="${x}" cy="${y}" r="${Math.max(r+4,13)}" onclick="toggleAbd(${i})"><title>${id}</title></circle><circle class="abd-c" id="abd-${i}" cx="${x}" cy="${y}" r="${r}" pointer-events="none"/></g>`).join("");
  return `<div class="bodybox"><div><b>腹部（お腹の拡大・原本の○32個）</b></div>
  <div class="orient">← 患者さんの右　｜　患者さんの左 →</div>
- <svg class="abd" viewBox="0 0 328 340">
+ <div class="drawwrap"><svg class="abd" viewBox="0 0 328 340">
  <path d="M40 8 C46 80 44 150 34 210 C28 246 18 292 6 330 L322 330 C310 292 300 246 294 210 C284 150 282 80 288 8 C220 26 108 26 40 8 Z" fill="#fff9f1" stroke="#666" stroke-width="2"/>
  <path d="M40 104 C90 84 130 52 156 40 Q164 34 172 40 C198 52 238 84 288 104" fill="none" stroke="#999" stroke-width="1.6"/>
  <path d="M34 232 C90 282 130 316 164 326 C198 316 238 282 294 232" fill="none" stroke="#999" stroke-width="1.6"/>
@@ -183,10 +197,10 @@ function abdSVG(){
  <text class="rlabel" x="196" y="146">中央（1個）</text>
  <text class="rlabel" x="164" y="184" text-anchor="middle">へそ周り（小さい○4個）</text>
  <text class="rlabel" x="164" y="338" text-anchor="middle"></text>
- ${circles}</svg>
- <div class="small">○を押すと赤い印、もう一度押すと消えます</div>
+ ${circles}</svg><canvas id="cv-abd" width="656" height="680"></canvas></div>
+ <div class="small">○は触診する場所です。○モードで印、ペンモードで直接描けます</div>
  <div class="selinfo" id="sel-abd">印なし</div>
- <button class="sub" onclick="clearAbd()">腹部の印を全部消す</button></div>`;
+ <button class="sub" onclick="clearAbd();clearStrokes('abd')">腹部の印と線を全部消す</button></div>`;
 }
 /* チェック表 → 人体図の対応位置（目安） */
 function dotPos(table,code){
@@ -195,7 +209,7 @@ function dotPos(table,code){
  switch(table){
   case "SCM":return["F",120+dx*12,66+n*8];
   case "TPZ":return["B",120+dx*(16+n*13),86+n*6];
-  case "HIP":return["B",120+dx*(18+n*8),238+n*12];
+  case "buttocks":return["B",120+dx*(18+n*8),238+n*12];
   case "C":return["B",120+dx*9,70+n*7];
   case "T":return["B",120+dx*10,108+n*9];
   case "L":return["B",120+dx*10,196+n*9];
@@ -206,7 +220,7 @@ function dotPos(table,code){
 function drawCheckDots(){
  ["F","B"].forEach(s=>{const g=document.getElementById("checkdots-"+s);if(g)g.innerHTML=""});
  Object.entries(curChecks).forEach(([t,codes])=>codes.forEach(c=>{
-  const d=dotPos(t,c);if(!d)return;
+  const d=dotPos(t,c.split("=")[0]);if(!d)return;
   const g=document.getElementById("checkdots-"+d[0]);if(!g)return;
   /* 背面は向かって左＝患者さんの左なのでそのまま。前面は左右が逆になるため反転 */
   const x=d[0]==="F"?240-d[1]:d[1];
@@ -215,22 +229,60 @@ function drawCheckDots(){
  const el=document.getElementById("check-now");
  if(el)el.innerHTML="今のチェック："+checkSummary(curChecks);
 }
-function posSVG(kind){
- if(kind==="仰臥位")return `<svg width="110" height="44" viewBox="0 0 110 44"><line x1="5" y1="36" x2="105" y2="36" stroke="#999" stroke-width="3"/><circle cx="18" cy="27" r="7" fill="none" stroke="#2e6b4f" stroke-width="3"/><path d="M26 30 L78 30 L100 33" stroke="#2e6b4f" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
- if(kind==="伏臥位")return `<svg width="110" height="44" viewBox="0 0 110 44"><line x1="5" y1="36" x2="105" y2="36" stroke="#999" stroke-width="3"/><circle cx="18" cy="30" r="7" fill="none" stroke="#2e6b4f" stroke-width="3"/><path d="M26 26 Q55 18 78 27 L100 32" stroke="#2e6b4f" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
- return `<svg width="110" height="44" viewBox="0 0 110 44"><line x1="5" y1="36" x2="105" y2="36" stroke="#999" stroke-width="3"/><circle cx="18" cy="24" r="7" fill="none" stroke="#2e6b4f" stroke-width="3"/><path d="M26 28 Q50 22 66 28 L88 24 L100 32" stroke="#2e6b4f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M66 28 L84 34" stroke="#2e6b4f" stroke-width="4" stroke-linecap="round"/></svg>`;
-}
+function miniBody(side,r){
+ const front=side==="F",on=new Set(front?(r.ptsF||[]):(r.ptsB||[]));
+ const pts=bodyPoints(front).map(([rg,x,y],i)=>`<circle class="pt${on.has(i)?" on":""}" cx="${x}" cy="${y}" r="5.5"/>`).join("");
+ const lines=((r.draw||{})[side]||[]).map(st=>`<polyline points="${st.map(([x,y])=>(x*240)+","+(y*520)).join(" ")}" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>`).join("");
+ return `<div class="bodybox"><div class="small"><b>${front?"前面":"背面"}</b></div><svg class="body mini" viewBox="0 0 240 520">${bodyShape(front)}${pts}${lines}</svg></div>`}
+function miniAbd(r){
+ const on=new Set(r.abdPts||[]);
+ const circles=abdPoints().map(([id,x,y,rad],i)=>`<circle class="abd-c${on.has(i)?" on":""}" cx="${x}" cy="${y}" r="${rad}"/>`).join("");
+ const lines=((r.draw||{}).abd||[]).map(st=>`<polyline points="${st.map(([x,y])=>(x*328)+","+(y*340)).join(" ")}" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>`).join("");
+ return `<div class="bodybox"><div class="small"><b>腹部（触診場所）</b></div><svg class="abd miniabd" viewBox="0 0 328 340">
+ <path d="M40 8 C46 80 44 150 34 210 C28 246 18 292 6 330 L322 330 C310 292 300 246 294 210 C284 150 282 80 288 8 C220 26 108 26 40 8 Z" fill="#fff9f1" stroke="#666" stroke-width="2"/>
+ <path d="M154 204 L174 224 M174 204 L154 224" stroke="#666" stroke-width="2"/>${circles}${lines}</svg></div>`}
+function pastTables(r){
+ return TABLES.map(([name,from,to,ja,sub])=>{
+  const codes={};(r.checks[name]||[]).forEach(x=>{const [c,n]=x.split("=");codes[c]=n||"●"});
+  let rows="";for(let n=from;n<=to;n++){rows+=`<tr><td class="cell${codes["L"+n]?" on":""}">${codes["L"+n]||""}</td><td>${n}</td><td class="cell${codes["R"+n]?" on":""}">${codes["R"+n]||""}</td></tr>`}
+  return `<div class="tgroup"><div class="ja">${ja}</div><div class="code">${name} ${from}〜${to}</div>
+  <table class="check"><tr><th>左</th><th>番号</th><th>右</th></tr>${rows}</table></div>`}).join("")}
+function pastHTML(r,open){
+ return `<details class="pastbox" ${open?"open":""}><summary><b>${r.date}</b> のカルテ2（押すと開閉）</summary>
+ <div class="meta" style="margin:8px 0">体位：${esc(r.pos.map((x,i)=>(i+1)+"."+x).join(" → ")||"—")}${r.posSide?"（"+esc(r.posSide)+"）":""}</div>
+ <div class="tables">${pastTables(r)}</div>
+ <div class="bodywrap" style="margin-top:10px">${miniBody("F",r)}${miniBody("B",r)}${miniAbd(r)}</div>
+ <div>使用穴：${esc(r.points||"—")}</div><div>タッチアップ：${esc(r.touch||"—")}</div></details>`}
+/* ペン描画：線は0〜1の点の並びで保存（画面サイズが変わってもずれない） */
+function setMode(m){drawMode=m;document.body.classList.toggle("penmode",m!=="circle");
+ document.querySelectorAll(".modebtn").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
+function redrawCanvas(key){const cv=document.getElementById("cv-"+key);if(!cv)return;
+ const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);
+ ctx.strokeStyle="#c0392b";ctx.lineWidth=6;ctx.lineCap="round";ctx.lineJoin="round";
+ strokes[key].forEach(st=>{ctx.beginPath();st.forEach(([x,y],i)=>i?ctx.lineTo(x*cv.width,y*cv.height):ctx.moveTo(x*cv.width,y*cv.height));ctx.stroke()})}
+function clearStrokes(key){strokes[key]=[];redrawCanvas(key)}
+function initCanvas(key){const cv=document.getElementById("cv-"+key);if(!cv)return;
+ let cur=null;
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);
+  const p=pos(e);
+  if(drawMode==="eraser"){const i=strokes[key].findIndex(st=>st.some(([x,y])=>Math.hypot(x-p[0],y-p[1])<0.04));
+   if(i>=0){strokes[key].splice(i,1);redrawCanvas(key)}return}
+  cur=[p];strokes[key].push(cur);redrawCanvas(key)});
+ cv.addEventListener("pointermove",e=>{if(!cur)return;e.preventDefault();
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  evs.forEach(ev=>cur.push(pos(ev)));redrawCanvas(key)});
+ const end=()=>{cur=null};
+ cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+ redrawCanvas(key)}
 function renderDetail(){
  const p=patients.find(x=>x.no===selected);if(!p){document.getElementById('detail').innerHTML="";return}
  const today=new Date().toISOString().slice(0,10);
  const tables=TABLES.map(([name,from,to,ja,sub])=>{
   let rows="";for(let n=from;n<=to;n++){rows+=`<tr><td class="cell" id="c-${name}-L${n}" onclick="toggleCell('${name}','L${n}')"></td><td>${n}</td><td class="cell" id="c-${name}-R${n}" onclick="toggleCell('${name}','R${n}')"></td></tr>`}
-  return `<div class="tgroup"><div class="ja">${ja}</div><div class="code">${name}${sub?"（"+sub+"）":""} ${from}〜${to}</div>
+  return `<div class="tgroup"><div class="ja">${ja} <span class="code">${name}</span></div><div class="small">${sub}</div>
   <table class="check"><tr><th>左</th><th>番号</th><th>右</th></tr>${rows}</table></div>`}).join("");
- const past=recsOf(p.no).map(r=>`<div class="record"><span class="date">${r.date}</span>
-   <div>${checkSummary(r.checks)}${(r.regions||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
-   <div class="meta">体位：${esc(r.pos.map((x,i)=>(i+1)+"."+x).join(" → ")||"—")}${r.posSide?"（"+esc(r.posSide)+"）":""}／人体図の印 前${r.marksF}・後${r.marksB}・腹部${r.abd}</div>
-   <div>使用穴：${esc(r.points||"—")}</div><div>タッチアップ：${esc(r.touch||"—")}</div></div>`).join("")||'<p class="small">まだ記録がありません</p>';
+ const past=recsOf(p.no).map((r,i)=>pastHTML(r,i===0)).join("")||'<p class="small">まだ記録がありません</p>';
  document.getElementById('detail').innerHTML=`
  <h2>${esc(p.name)} さん（No.${p.no}）</h2>
  <div class="card"><div>住所：${esc(p.addr||"—")}</div><div>連絡先：${esc(p.tel||"—")}${p.mail?"／"+esc(p.mail):""}</div></div>
@@ -238,38 +290,47 @@ function renderDetail(){
  <h3>今日の来院記録（カルテ2の代わり）</h3>
  <div class="card">
   <label>治療日 <input type="date" id="v-date" value="${today}"></label>
-  <button class="sub" onclick="copyPrev()">前回のチェック・部位・体位をコピー</button>
+  <button class="sub" onclick="copyPrev()">前回のチェック・体位をコピー</button>
 
   <h3>体位（治療した順に押す）</h3>
-  <div class="posgrid">${POS.map(([k,y])=>`<div class="poscard" id="pos-${k}" onclick="togglePos('${k}')"><span class="ord"></span>${posSVG(k)}<div class="kanji">${k}</div><div class="yomi">${y}</div></div>`).join("")}</div>
-  <div id="pos-side" style="display:none;margin-top:8px">よこむきはどちらが下？
+  <div>${POS.map(k=>`<span class="chip" id="pos-${k}" onclick="togglePos('${k}')">${k}</span>`).join("")}</div>
+  <div id="pos-side" style="display:none;margin-top:8px">側臥位はどちらが下？
    ${["右下","左下"].map(x=>`<span class="chip" id="side-${x}" onclick="setSide('${x}')">${x}</span>`).join("")}</div>
 
-  <h3>気になる部位（肩・腕など、紙にない部位もここで）</h3>
-  <div>${REGIONS.map(x=>`<span class="chip" id="reg-${x}" onclick="toggleRegion('${x}')">${x}</span>`).join("")}</div>
-
   <h3>チェック表（今のカルテ2の項目そのまま・押すと印）</h3>
+  <p class="small">buttocks（臀部）は、押すたびにそのラインで痛みを感じる箇所の数が1→2→3…と増えます（5の次で消えます）。</p>
   <div class="legend"><span><span class="dot" style="background:#2e6b4f"></span>緑の点＝チェックした場所（下の人体図に出ます）</span><span><span class="dot" style="background:#c0392b"></span>赤い印＝図の○を押した場所</span></div>
   <p id="check-now" style="margin:8px 0"></p>
   <div class="tables">${tables}</div>
 
-  <h3>人体図（○を押して印を付ける）</h3>
-  <div class="note"><b>腹部の○について：</b>今の紙カルテ2の腹部図には、○が32個並んでいます（肋骨の下の弧に13個、中央に1個、へその周りに小さい○4個、へその左右・下に5個、骨盤の弧に9個）。ただし紙には「何の印か」の説明が書かれていません。ツボなのか、触って反応があった場所なのか等は推測せず、<b>古橋さまに確認してから名前を付けます</b>。この見本では原本の位置そのままで、押して印を付けられるだけにしてあります。</div>
+  <h3>人体図・腹部図（○の印／タッチペンで直接記入）</h3>
+  <div class="row" style="max-width:560px">
+   <button class="sub modebtn on" data-m="circle" onclick="setMode('circle')">○で印を付ける</button>
+   <button class="sub modebtn" data-m="pen" onclick="setMode('pen')">ペンで描く</button>
+   <button class="sub modebtn" data-m="eraser" onclick="setMode('eraser')">消しゴム（線を押す）</button>
+  </div>
+  <div class="note"><b>腹部の○は触診する場所</b>です（32個、位置は今の紙カルテ2そのまま）。図の修正は、後ほど図でお示しいただいてから反映します。</div>
   <div class="bodywrap">${bodySVG("F")}${bodySVG("B")}${abdSVG()}</div>
 
   <h3>使用穴</h3><textarea id="v-points" rows="2" placeholder="使用穴"></textarea>
   <h3>タッチアップ</h3><textarea id="v-touch" rows="2" placeholder="タッチアップ"></textarea>
   <button onclick="saveVisit()">この記録を保存する（見本・送信されません）</button>
  </div>`;
- drawCheckDots();
+ drawCheckDots();setMode(drawMode);["F","B","abd"].forEach(initCanvas);
 }
-function toggleCell(t,code){curChecks[t]=curChecks[t]||[];const i=curChecks[t].indexOf(code);
+function toggleCell(t,code){curChecks[t]=curChecks[t]||[];
+ const el=document.getElementById(`c-${t}-${code}`);
+ if(t==="buttocks"){const i=curChecks[t].findIndex(x=>x.startsWith(code+"="));
+  const n=i>=0?+curChecks[t][i].split("=")[1]:0;
+  if(i>=0)curChecks[t].splice(i,1);
+  if(n<5){curChecks[t].push(code+"="+(n+1));el.classList.add("on");el.textContent=n+1}
+  else{el.classList.remove("on");el.textContent=""}
+  drawCheckDots();return}
+ const i=curChecks[t].indexOf(code);
  if(i>=0)curChecks[t].splice(i,1);else curChecks[t].push(code);
- const el=document.getElementById(`c-${t}-${code}`);el.classList.toggle("on",i<0);el.textContent=i<0?"●":"";drawCheckDots()}
-function toggleRegion(x){const i=curRegions.indexOf(x);if(i>=0)curRegions.splice(i,1);else curRegions.push(x);
- document.getElementById("reg-"+x).classList.toggle("on",i<0)}
-function refreshPos(){POS.forEach(([k])=>{const el=document.getElementById("pos-"+k);if(!el)return;
- const i=curPos.indexOf(k);el.classList.toggle("on",i>=0);el.querySelector(".ord").textContent=i>=0?i+1:""});
+ el.classList.toggle("on",i<0);el.textContent=i<0?"●":"";drawCheckDots()}
+function refreshPos(){POS.forEach(k=>{const el=document.getElementById("pos-"+k);if(!el)return;
+ const i=curPos.indexOf(k);el.classList.toggle("on",i>=0);el.textContent=(i>=0?(i+1)+". ":"")+k});
  document.getElementById("pos-side").style.display=curPos.includes("側臥位")?"block":"none";
  ["右下","左下"].forEach(x=>{const el=document.getElementById("side-"+x);if(el)el.classList.toggle("on",posSide===x)})}
 function togglePos(x){const i=curPos.indexOf(x);if(i>=0){curPos.splice(i,1);if(x==="側臥位")posSide=""}else curPos.push(x);refreshPos()}
@@ -291,16 +352,18 @@ function abdInfo(){const pts=abdPoints();
  document.getElementById("sel-abd").textContent=sel.length?"印 "+sel.length+"か所："+sel.join("、"):"印なし"}
 function clearAbd(){abdOn.clear();document.querySelectorAll(".abd-c").forEach(el=>el.classList.remove("on"));abdInfo()}
 function copyPrev(){const r=recsOf(selected)[0];if(!r)return alert("前回の記録がありません");
- curChecks=JSON.parse(JSON.stringify(r.checks));curPos=[...r.pos];curRegions=[...(r.regions||[])];posSide=r.posSide||"";
- document.querySelectorAll("td.cell").forEach(td=>{td.classList.remove("on");td.textContent=""});
- Object.entries(curChecks).forEach(([t,codes])=>codes.forEach(c=>{const el=document.getElementById(`c-${t}-${c}`);if(el){el.classList.add("on");el.textContent="●"}}));
- REGIONS.forEach(x=>document.getElementById("reg-"+x).classList.toggle("on",curRegions.includes(x)));
+ curChecks=JSON.parse(JSON.stringify(r.checks));curPos=[...r.pos];posSide=r.posSide||"";
+ document.querySelectorAll("#detail td.cell[id]").forEach(td=>{td.classList.remove("on");td.textContent=""});
+ Object.entries(curChecks).forEach(([t,codes])=>codes.forEach(c=>{const [code,n]=c.split("=");
+  const el=document.getElementById(`c-${t}-${code}`);if(el){el.classList.add("on");el.textContent=n||"●"}}));
  refreshPos();drawCheckDots();
  alert("前回をコピーしました。違う所だけ直してください")}
 function saveVisit(){const date=document.getElementById('v-date').value;
- records.unshift({no:selected,date,checks:JSON.parse(JSON.stringify(curChecks)),regions:[...curRegions],pos:[...curPos],posSide,
+ records.unshift({no:selected,date,checks:JSON.parse(JSON.stringify(curChecks)),pos:[...curPos],posSide,
   points:document.getElementById('v-points').value,touch:document.getElementById('v-touch').value,
-  marksF:[...pointOn].filter(k=>k.startsWith("F-")).length,marksB:[...pointOn].filter(k=>k.startsWith("B-")).length,abd:abdOn.size});
+  ptsF:[...pointOn].filter(k=>k.startsWith("F-")).map(k=>+k.slice(2)),
+  ptsB:[...pointOn].filter(k=>k.startsWith("B-")).map(k=>+k.slice(2)),
+  abdPts:[...abdOn],draw:JSON.parse(JSON.stringify(strokes))});
  renderPatients();selectPatient(selected);alert("保存しました（見本のため、この画面の中だけです）")}
 function addPatient(){const name=document.getElementById('np-name').value.trim();
  if(!name)return alert("氏名を入れてください");
