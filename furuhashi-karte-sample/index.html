@@ -158,6 +158,14 @@ function bodySVG(side){
  <div class="small">いただいた絵そのままです。タッチペン・指で直接描けます。余白にも書けます</div>
  <button class="sub" onclick="clearStrokes('${side}')">この図の線を全部消す</button></div>`;
 }
+function abdSVG(){
+ const circles=abdPoints().map(([id,x,y,rad],i)=>`<circle class="abd-c" id="abd-${i}" cx="${x}" cy="${y}" r="${rad}" onclick="toggleAbd(${i})"/>`).join("");
+ return `<div class="bodybox"><div><b>腹部（触診場所）</b></div>
+ <div class="drawwrap"><svg class="abd" viewBox="-34 -30 396 400"><rect x="-34" y="-30" width="396" height="400" fill="#fff"/><image href="${IMG.ABD}" x="-30" y="-28" width="388" height="390" preserveAspectRatio="none"/>${circles}</svg><canvas id="cv-abd" width="792" height="800"></canvas></div>
+ <div class="small" id="sel-abd">印なし</div>
+ <button class="sub" onclick="clearAbd()">腹部の印を全部消す</button>
+ <button class="sub" onclick="clearStrokes('abd')">この図の線を全部消す</button></div>`;
+}
 /* 腹部：原本カルテ2の○32個をそのまま。意味の説明は原本に無い */
 const ABD_GROUPS=[
  ["肋骨の下の弧",13], ["中央",1], ["へそ周り",4], ["へその左右・下",5], ["骨盤の弧",7]];
@@ -368,7 +376,7 @@ function extFigsHTML(){
  <div class="drawwrap"><svg class="ext" viewBox="-34 -30 368 370">${fn()}</svg><canvas id="cv-ext-${id}" width="736" height="740"></canvas></div>
  <div class="small">タッチペン・指で直接描けます</div>
  <button class="sub" onclick="clearStrokes('ext-${id}')">この図の線を全部消す</button></div>`).join("");
- return `<h3>症状に合わせて選ぶ図（押すと出ます）</h3><div>${chips}</div><div class="bodywrap">${boxes}</div>`}
+ return `<h3>顔・脚などの図（顔と脚は最初から出ています。他は押すと出ます）</h3><div>${chips}</div><div class="bodywrap">${boxes}</div>`}
 function toggleFig(id){const key="ext-"+id;
  if(shownFigs.has(id)){shownFigs.delete(id)}else{shownFigs.add(id);strokes[key]=strokes[key]||[]}
  document.getElementById("extfig-"+id).classList.toggle("show",shownFigs.has(id));
@@ -416,7 +424,7 @@ function renderDetail(){
   <h3>タッチアップ</h3><textarea id="v-touch" rows="2" placeholder="タッチアップ"></textarea>
   <button onclick="saveVisit()">この記録を保存する（見本・送信されません）</button>
  </div>`;
- drawCheckDots();setMode(drawMode);["F","B","abd"].forEach(initCanvas);
+ drawCheckDots();setMode(drawMode);["F","B","abd"].forEach(initCanvas);["face","faceL","faceR","legLO","legLI","legRI","legRO"].forEach(id=>{if(!shownFigs.has(id))toggleFig(id)});
 }
 function toggleCell(t,code){curChecks[t]=curChecks[t]||[];
  const el=document.getElementById(`c-${t}-${code}`);
